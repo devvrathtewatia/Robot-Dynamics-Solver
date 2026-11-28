@@ -1,0 +1,6 @@
+-- spatial_chain(n: 'int', length: 'float' = 0.3, mass: 'float' = 1.2, radius: 'float' = 0.035) -> 'Robot'
+spatial_chain(4)       n=4  M=1.78e-15  gravity=1.42e-14  tau=1.42e-14  qdd=1.30e-12
+-- prismatic_chain(n: 'int' = 3, mass: 'float' = 1.0) -> 'Robot'
+prismatic_chain(3)       n=3  M=0.00e+00  gravity=0.00e+00  tau=0.00e+00  qdd=1.78e-15
+-- bimanual_arm(side: 'int' = 1) -> 'Robot'
+bimanual_arm()       n=6  M=6.94e-17  gravity=1.33e-15  tau=2.22e-15  qdd=2.74e-12

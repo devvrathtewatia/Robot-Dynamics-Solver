@@ -1,0 +1,4 @@
+spatial-3  M=2.11e-15  gravity=1.42e-14  tau=2.66e-14  qdd=9.34e-13
+spatial-6  M=1.87e-14  gravity=8.53e-14  tau=1.21e-13  qdd=1.92e-12
+spatial-9  M=8.53e-14  gravity=1.85e-13  tau=5.97e-13  qdd=6.10e-12
+mixed-6    M=2.84e-13  gravity=4.26e-13  tau=1.71e-12  qdd=6.37e-12

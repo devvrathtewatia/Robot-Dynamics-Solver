@@ -25,6 +25,7 @@ classifiers = [
 dependencies = ["numpy>=1.24"]
 
 [project.optional-dependencies]
+mujoco = ["mujoco>=3.0"]
 symbolic = ["sympy>=1.12"]
 plots = ["matplotlib>=3.7"]
 dev = ["pytest>=7.4", "pytest-cov>=4.1", "sympy>=1.12", "matplotlib>=3.7",

@@ -1,0 +1,4 @@
+MuJoCo 4.0.1
+planar-2   M=3.33e-16  gravity=3.55e-15  tau=3.55e-15  qdd=1.13e-13
+planar-3   M=1.11e-15  gravity=1.07e-14  tau=1.07e-14  qdd=1.48e-13
+planar-6   M=7.11e-15  gravity=3.55e-14  tau=7.11e-14  qdd=6.25e-13
