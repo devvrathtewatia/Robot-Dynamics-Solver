@@ -1,11 +1,15 @@
-import numpy as np
+"""Parity checks between robot_dynamics and MuJoCo (requires mujoco)."""
 import mujoco
-import robot_dynamics as rd
+import numpy as np
+
 from robot_dynamics.interop.mjcf import to_mjcf
 
 
 def mj_mass_matrix(m, d):
-    """Dense mass matrix. MuJoCo 4.x: mj_fullM(m, d, dst). Older: mj_fullM(m, dst, qM)."""
+    """Dense mass matrix.
+
+    MuJoCo 4.x uses mj_fullM(m, d, dst); older versions use mj_fullM(m, dst, qM).
+    """
     n = m.nv
     M = np.zeros((n, n))
     try:
@@ -22,7 +26,7 @@ def parity(robot, n_samples=2000, seed=0, **kw):
     d = mujoco.MjData(m)
     n = m.nv
     assert n == len(robot.links), "DOF mismatch"
-    err = dict(M=0.0, gravity=0.0, tau=0.0, qdd=0.0)
+    err = {"M": 0.0, "gravity": 0.0, "tau": 0.0, "qdd": 0.0}
 
     for _ in range(n_samples):
         q = rng.uniform(-np.pi, np.pi, n)
@@ -42,15 +46,16 @@ def parity(robot, n_samples=2000, seed=0, **kw):
         # 2) mass matrix
         mujoco.mj_forward(m, d)
         M_mj = mj_mass_matrix(m, d)
-        err["M"] = max(err["M"], np.max(np.abs(M_mj - np.asarray(robot.mass_matrix(q)))))
+        M_me = np.asarray(robot.mass_matrix(q))
+        err["M"] = max(err["M"], np.max(np.abs(M_mj - M_me)))
 
         # 3) gravity torque (qd = qdd = 0)
         d.qvel[:] = 0
         d.qacc[:] = 0
         d.qfrc_applied[:] = 0
         mujoco.mj_inverse(m, d)
-        err["gravity"] = max(err["gravity"],
-                             np.max(np.abs(d.qfrc_inverse - np.asarray(robot.gravity_torque(q)))))
+        g_me = np.asarray(robot.gravity_torque(q))
+        err["gravity"] = max(err["gravity"], np.max(np.abs(d.qfrc_inverse - g_me)))
 
         # 4) forward dynamics: qdd from (q, qd, tau)
         d.qvel[:] = qd
@@ -59,12 +64,3 @@ def parity(robot, n_samples=2000, seed=0, **kw):
         err["qdd"] = max(err["qdd"], np.max(np.abs(d.qacc - qdd)))
         d.qfrc_applied[:] = 0
     return err
-
-
-if __name__ == "__main__":
-    print(f"MuJoCo {mujoco.__version__}")
-    for name, robot in [("planar-2", rd.planar_chain(2)),
-                        ("planar-3", rd.planar_chain(3)),
-                        ("planar-6", rd.planar_chain(6))]:
-        e = parity(robot)
-        print(f"{name:10s} " + "  ".join(f"{k}={v:.2e}" for k, v in e.items()))

@@ -5,8 +5,8 @@ pytest.importorskip("mujoco")
 
 import robot_dynamics as rd
 from robot_dynamics import Joint, Link, Robot
-from robot_dynamics.utils import transform
 from robot_dynamics.interop.parity import parity
+from robot_dynamics.utils import transform
 
 TOL = 1e-9
 
@@ -32,7 +32,11 @@ def random_chain(n, rng, prismatic_prob=0.0):
         joints.append(Joint(jt, axis=axis,
                             origin=transform(rand_rot(rng), rng.uniform(-0.4, 0.4, 3))))
     g = rng.normal(size=3)
-    return Robot(links=links, joints=joints, gravity=tuple(9.81 * g / np.linalg.norm(g)))
+    return Robot(
+        links=links,
+        joints=joints,
+        gravity=tuple(9.81 * g / np.linalg.norm(g)),
+    )
 
 
 def check(robot, seed=0):

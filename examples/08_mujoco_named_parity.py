@@ -1,8 +1,10 @@
+import importlib.util
 import inspect
-import numpy as np
+import pathlib
+import sys
+
 import robot_dynamics as rd
 from robot_dynamics import Robot
-import importlib.util, pathlib, sys
 
 spec = importlib.util.spec_from_file_location(
     "parity06", pathlib.Path(__file__).with_name("06_mujoco_parity.py"))

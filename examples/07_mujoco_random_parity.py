@@ -1,8 +1,11 @@
+import importlib.util
+import pathlib
+import sys
+
 import numpy as np
-import robot_dynamics as rd
+
 from robot_dynamics import Joint, Link, Robot
 from robot_dynamics.utils import transform
-import importlib.util, pathlib, sys
 
 # reuse parity() from the previous script
 spec = importlib.util.spec_from_file_location(

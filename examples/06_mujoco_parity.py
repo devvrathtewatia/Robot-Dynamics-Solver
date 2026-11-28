@@ -1,5 +1,6 @@
-import numpy as np
 import mujoco
+import numpy as np
+
 import robot_dynamics as rd
 from robot_dynamics.interop.mjcf import to_mjcf
 

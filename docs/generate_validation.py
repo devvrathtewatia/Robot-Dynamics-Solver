@@ -35,7 +35,6 @@ from robot_dynamics.simulation import (
 )
 from robot_dynamics.trajectory import quintic
 
-
 ROBOTS = [
     ("planar2", rd.planar_chain(2)),
     ("planar3", rd.planar_chain(3)),
